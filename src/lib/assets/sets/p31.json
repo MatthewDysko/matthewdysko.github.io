@@ -1,0 +1,34 @@
+{
+  "mythic": [
+    {
+      "card-name": "Spamton, NEO",
+      "file-name": "spam.png",
+      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultrices massa eget aliquet viverra. Curabitur et tortor lectus. Duis consequat orci in fermentum ornare.",
+      "credits": ["Art by Mati", "Design by Mati & Janek"]
+    }
+  ],
+  "rare": [
+    {
+      "card-name": "Spamton, NEO",
+      "file-name": "spam.png",
+      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultrices massa eget aliquet viverra. Curabitur et tortor lectus. Duis consequat orci in fermentum ornare.",
+      "credits": ["Art by Mati", "Design by Mati & Janek"]
+    }
+  ],
+  "uncommon": [
+    {
+      "card-name": "Spamton, NEO",
+      "file-name": "spam.png",
+      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultrices massa eget aliquet viverra. Curabitur et tortor lectus. Duis consequat orci in fermentum ornare.",
+      "credits": ["Art by Mati", "Design by Mati & Janek"]
+    }
+  ],
+  "common": [
+    {
+      "card-name": "Spamton, NEO",
+      "file-name": "spam.png",
+      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultrices massa eget aliquet viverra. Curabitur et tortor lectus. Duis consequat orci in fermentum ornare.",
+      "credits": ["Art by Mati", "Design by Mati & Janek"]
+    }
+  ]
+}
