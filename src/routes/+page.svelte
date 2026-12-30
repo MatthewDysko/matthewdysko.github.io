@@ -1,6 +1,7 @@
 <script lang="ts">
     import Card from "#lib/components/card.svelte";
     import PreviewCard from "#lib/components/preview-card.svelte";
+    import Archetype from "#lib/components/archetype.svelte";
     import p31 from "#lib/assets/sets/p31.json";
 
     type CardData = {
@@ -41,14 +42,14 @@
 
 </script>
 
-<div class="old-font-italic text-5xl mt-20 mb-4 underline w-full text-center">Comical Card Collection</div>
+<div class="old-font-italic text-5xl mt-20 mb-4 underline w-full text-center">,-*' ^ '~*-.,_,.-*~ Comical Card Collection ~*-.,_,.-*~' ^ '*-,</div>
 <div class="old-font flex flex-wrap justify-center mb-20 gap-4">
 
     <!-- Preview -->
-    <div class="sticky mt-5 top-10 self-start" style="width: 40%;">
+    <div class="sticky mt-5 top-20 self-start" style="width: 40%;">
         {#if selected}
             <div class="w-full flex flex-col items-end">
-                <div class="old-font-bold text-3xl">{selected['card-name']}</div>
+                <div class="old-font-bold text-3xl text-shadow-md text-shadow-white">{selected['card-name']}</div>
                 <div class="w-full flex flex-col-reverse gap-2 lg:flex-row lg:items-end">
                     <div class="min-w-0 lg:flex-1">
                         <div class="text-black bg-gray-400 old-font-bold p-4 m-2 text-sm">
@@ -89,5 +90,57 @@
                 {/each}
             </div>
         {/each}
+    </div>
+</div>
+<div>
+    <div class="old-font-italic text-3xl mt-20 mb-4 underline w-full text-center">Set Archetypes</div>
+
+    <div class="flex flex-col w-full justify-center gap-8 lg:flex-row lg:gap-4">
+        <div class="flex flex-wrap gap-4 justify-center content-start items-center lg:flex-1 lg:justify-end">
+            <div class="old-font-italic text-2xl mb-4 w-[90%] underline text-center">Allied Pairs</div>
+            <Archetype {...p31.archetype[0]} color="linear-gradient(135deg, rgba(252, 240, 124, 1) 0%, rgba(0, 115, 255, 1) 100%)">
+                <i class="text-xl mt-1 ms ms-w ms-cost ml-2"></i> <!-- white -->
+                <i class="text-xl mt-1 ms ms-u ms-cost"></i> <!-- blue -->
+            </Archetype>
+            <Archetype {...p31.archetype[1]} color="linear-gradient(135deg, rgba(0, 115, 255, 1) 0%, rgba(90, 70, 105, 1) 100%)">
+                <i class="text-xl mt-1 ms ms-u ms-cost ml-2"></i> <!-- blue -->
+                <i class="text-xl mt-1 ms ms-b ms-cost"></i> <!-- black -->
+            </Archetype>
+            <Archetype {...p31.archetype[2]} color="linear-gradient(135deg, rgba(90, 70, 105, 1) 0%, rgba(230, 50, 40, 1) 100%)">
+                <i class="text-xl mt-1 ms ms-b ms-cost ml-2"></i> <!-- black -->
+                <i class="text-xl mt-1 ms ms-r ms-cost"></i> <!-- red -->
+            </Archetype>
+            <Archetype {...p31.archetype[3]} color="linear-gradient(135deg, rgba(230, 50, 40, 1) 0%, rgba(30, 160, 75, 1) 100%)">
+                <i class="text-xl mt-1 ms ms-r ms-cost ml-2"></i> <!-- red -->
+                <i class="text-xl mt-1 ms ms-g ms-cost"></i> <!-- green -->
+            </Archetype>
+            <Archetype {...p31.archetype[4]} color="linear-gradient(135deg, rgba(30, 160, 75, 1) 0%, rgba(252, 240, 124, 1) 100%)">
+                <i class="text-xl mt-1 ms ms-g ms-cost ml-2"></i> <!-- green -->
+                <i class="text-xl mt-1 ms ms-w ms-cost"></i> <!-- white -->
+            </Archetype>
+        </div>
+        <div class="flex flex-wrap gap-4 justify-center content-start items-center lg:flex-1 lg:justify-start">
+            <div class="old-font-italic text-2xl mb-4 w-[90%] underline text-center">Enemy Pairs</div>
+            <Archetype {...p31.archetype[5]} color="linear-gradient(135deg, rgba(252, 240, 124, 1) 0%, rgba(90, 70, 105, 1) 100%)">
+                <i class="text-xl mt-1 ms ms-w ms-cost ml-2"></i> <!-- white -->
+                <i class="text-xl mt-1 ms ms-b ms-cost"></i> <!-- black -->
+            </Archetype>
+            <Archetype {...p31.archetype[6]} color="linear-gradient(135deg, rgba(0, 115, 255, 1) 0%, rgba(230, 50, 40, 1) 100%)">
+                <i class="text-xl mt-1 ms ms-u ms-cost ml-2"></i> <!-- blue -->
+                <i class="text-xl mt-1 ms ms-r ms-cost"></i> <!-- red -->
+            </Archetype>
+            <Archetype {...p31.archetype[7]} color="linear-gradient(135deg, rgba(90, 70, 105, 1) 0%, rgba(30, 160, 75, 1) 100%)">
+                <i class="text-xl mt-1 ms ms-b ms-cost ml-2"></i> <!-- black -->
+                <i class="text-xl mt-1 ms ms-g ms-cost"></i> <!-- green -->
+            </Archetype>
+            <Archetype {...p31.archetype[8]} color="linear-gradient(135deg, rgba(230, 50, 40, 1) 0%, rgba(252, 240, 124, 1) 100%)">
+                <i class="text-xl mt-1 ms ms-r ms-cost ml-2"></i> <!-- red -->
+                <i class="text-xl mt-1 ms ms-w ms-cost"></i> <!-- white -->
+            </Archetype>
+            <Archetype {...p31.archetype[9]} color="linear-gradient(135deg, rgba(30, 160, 75, 1) 0%, rgba(0, 115, 255, 1) 100%)">
+                <i class="text-xl mt-1 ms ms-g ms-cost ml-2"></i> <!-- green -->
+                <i class="text-xl mt-1 ms ms-u ms-cost"></i> <!-- blue -->
+            </Archetype>
+        </div>
     </div>
 </div>

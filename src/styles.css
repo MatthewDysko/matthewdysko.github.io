@@ -1,5 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&display=swap');
 @import "tailwindcss";
+/* Layered below utilities so classes like text-5xl can resize icons */
+@import "mana-font/css/mana.css" layer(components);
 
 body {
     color: white;

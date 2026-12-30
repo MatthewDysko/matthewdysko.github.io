@@ -1,34 +1,76 @@
 {
-  "mythic": [
+  "archetype": [
+      {
+        "name": "Archetype 1",
+        "desc": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "name": "Archetype 2",
+        "desc": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "name": "Archetype 3",
+        "desc": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "name": "Archetype 4",
+        "desc": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "name": "Archetype 5",
+        "desc": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "name": "Archetype 6",
+        "desc": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "name": "Archetype 7",
+        "desc": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "name": "Archetype 8",
+        "desc": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "name": "Archetype 9",
+        "desc": "Lorem ipsum dolor sit amet."
+      },
+      {
+        "name": "Archetype 10",
+        "desc": "Lorem ipsum dolor sit amet."
+      }
+    ],
+    "mythic": [
     {
       "card-name": "Spamton, NEO",
       "file-name": "spam.png",
-      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultrices massa eget aliquet viverra. Curabitur et tortor lectus. Duis consequat orci in fermentum ornare.",
-      "credits": ["Art by Mati", "Design by Mati & Janek"]
+      "fun-fact": "I was really bored at work that day.",
+      "credits": ["Art by ???", "Design by WOTC"]
     }
   ],
   "rare": [
     {
-      "card-name": "Spamton, NEO",
-      "file-name": "spam.png",
-      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultrices massa eget aliquet viverra. Curabitur et tortor lectus. Duis consequat orci in fermentum ornare.",
-      "credits": ["Art by Mati", "Design by Mati & Janek"]
+      "card-name": "Rubix, Hope Beyond Horizon",
+      "file-name": "rubix.png",
+      "fun-fact": "Peak.",
+      "credits": ["Art by Mambo Jumbo fan", "Design by Mati & Janek"]
     }
   ],
   "uncommon": [
     {
-      "card-name": "Spamton, NEO",
-      "file-name": "spam.png",
-      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultrices massa eget aliquet viverra. Curabitur et tortor lectus. Duis consequat orci in fermentum ornare.",
-      "credits": ["Art by Mati", "Design by Mati & Janek"]
+      "card-name": "Jayce, Man of Progress",
+      "file-name": "jayce.png",
+      "fun-fact": "I used him for a moment when i turned my Izzet Deck into Jeskai. Have abandoned that since. Good times.",
+      "credits": ["Art by Someone idk", "Design by WOTC"]
     }
   ],
   "common": [
     {
-      "card-name": "Spamton, NEO",
-      "file-name": "spam.png",
-      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ultrices massa eget aliquet viverra. Curabitur et tortor lectus. Duis consequat orci in fermentum ornare.",
-      "credits": ["Art by Mati", "Design by Mati & Janek"]
+      "card-name": "Jinx, Big Fat Hero",
+      "file-name": "jinx.png",
+      "fun-fact": "This is a newer version of a card design I made over 2 years ago! How the time flies.",
+      "credits": ["Art by Fortiche", "Design by Mati"]
     }
   ]
 }

@@ -26,6 +26,7 @@
 	},
 	"dependencies": {
 		"@tailwindcss/vite": "^4.3.5",
+		"mana-font": "^1.18.0",
 		"tailwindcss": "^4.3.5"
 	}
 }
