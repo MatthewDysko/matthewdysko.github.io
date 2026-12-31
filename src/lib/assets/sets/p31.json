@@ -45,7 +45,8 @@
     {
       "card-name": "Spamton, NEO",
       "file-name": "spam.png",
-      "fun-fact": "I was really bored at work that day.",
+      "flip-side": "spam2.png",
+      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent lacinia massa sed vehicula tempor. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Fusce ac consequat lectus. Nunc pharetra nisi orci, quis mollis urna volutpat id. Nulla in odio eu ligula elementum rhoncus a eget augue.",
       "credits": ["Art by ???", "Design by WOTC"]
     }
   ],
@@ -53,7 +54,7 @@
     {
       "card-name": "Rubix, Hope Beyond Horizon",
       "file-name": "rubix.png",
-      "fun-fact": "Peak.",
+      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent lacinia massa sed vehicula tempor. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Fusce ac consequat lectus. Nunc pharetra nisi orci, quis mollis urna volutpat id. Nulla in odio eu ligula elementum rhoncus a eget augue.",
       "credits": ["Art by Mambo Jumbo fan", "Design by Mati & Janek"]
     }
   ],
@@ -61,7 +62,7 @@
     {
       "card-name": "Jayce, Man of Progress",
       "file-name": "jayce.png",
-      "fun-fact": "I used him for a moment when i turned my Izzet Deck into Jeskai. Have abandoned that since. Good times.",
+      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent lacinia massa sed vehicula tempor. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Fusce ac consequat lectus. Nunc pharetra nisi orci, quis mollis urna volutpat id. Nulla in odio eu ligula elementum rhoncus a eget augue.",
       "credits": ["Art by Someone idk", "Design by WOTC"]
     }
   ],
@@ -69,7 +70,7 @@
     {
       "card-name": "Jinx, Big Fat Hero",
       "file-name": "jinx.png",
-      "fun-fact": "This is a newer version of a card design I made over 2 years ago! How the time flies.",
+      "fun-fact": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Praesent lacinia massa sed vehicula tempor. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Fusce ac consequat lectus. Nunc pharetra nisi orci, quis mollis urna volutpat id. Nulla in odio eu ligula elementum rhoncus a eget augue.",
       "credits": ["Art by Fortiche", "Design by Mati"]
     }
   ]

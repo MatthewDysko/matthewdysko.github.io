@@ -7,6 +7,7 @@
     type CardData = {
       'card-name': string;
       'file-name': string;
+      'flip-side'?: string;
       'fun-fact': string;
       credits: string[];
     };
@@ -22,22 +23,37 @@
     ];
 
     // Static files are served from the root
-    const imageUrl = (card: CardData) => `/${encodeURIComponent(card['file-name']).replaceAll("'", '%27')}`;
+    const imageUrl = (fileName: string) => `/${encodeURIComponent(fileName).replaceAll("'", '%27')}`;
 
     let selected = $state.raw<CardData | undefined>(rarities.flatMap((rarity) => rarity.cards)[0]);
 
     // Number of characters revealed so far
     let shown = $state(0);
+    let mouthOpen = $state(false);
 
     $effect(() => {
       if (!selected) return;
       const { length } = selected['fun-fact'];
       shown = 0;
+      mouthOpen = false;
+      if (length === 0) return;
+
+      const mouthTimer = setInterval(() => {
+        mouthOpen = !mouthOpen;
+      }, 180);
       const timer = setInterval(() => {
         shown += 1;
-        if (shown >= length) clearInterval(timer);
+        if (shown >= length) {
+          clearInterval(timer);
+          clearInterval(mouthTimer);
+          mouthOpen = false;
+        }
       }, 10);
-      return () => clearInterval(timer);
+
+      return () => {
+        clearInterval(timer);
+        clearInterval(mouthTimer);
+      };
     });
 
 </script>
@@ -46,22 +62,27 @@
 <div class="old-font flex flex-wrap justify-center mb-20 gap-4">
 
     <!-- Preview -->
-    <div class="sticky mt-5 top-20 self-start" style="width: 40%;">
+    <div class="sticky mt-5 top-35 self-start" style="width: 40%;">
         {#if selected}
             <div class="w-full flex flex-col items-end">
                 <div class="old-font-bold text-3xl text-shadow-md text-shadow-white">{selected['card-name']}</div>
                 <div class="w-full flex flex-col-reverse gap-2 lg:flex-row lg:items-end">
-                    <div class="min-w-0 lg:flex-1">
-                        <div class="text-black bg-gray-400 old-font-bold p-4 m-2 text-sm">
+                    <div class="min-w-0 lg:flex-1 m-2">
+                        <div class="text-black shadow-md shadow-gray-400 bg-gray-400 old-font-bold rounded-xl p-4 text-sm">
                             <span class="sr-only">{selected['fun-fact']}</span>
                             <span aria-hidden="true">{selected['fun-fact'].slice(0, shown)}</span>
                         </div>
-                        <div class="w-35 h-35 mt-10 bg-red-900">
-                            Tenyo
-                        </div>
+                        <svg style="margin-left: 100px;" width="50" height="50" viewBox="0 0 212 222" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M90 0L0 221.5L211.5 0H90Z" fill="#99A1AF"/>
+                        </svg>
+                        <img class="sway w-40 h-40 object-contain" src={mouthOpen ? '/tenyo2.png' : '/tenyo.png'} alt="" />
                     </div>
+
                     <div class="min-w-0 lg:flex-2 lg:self-start">
-                        <PreviewCard image={imageUrl(selected)}></PreviewCard>
+                        <PreviewCard
+                            image={imageUrl(selected['file-name'])}
+                            flipImage={selected['flip-side'] ? imageUrl(selected['flip-side']) : undefined}
+                        ></PreviewCard>
                         <div class="mt-4">
                             {#each selected.credits as credit}
                                 <div class="w-full text-center">{credit}</div>
@@ -81,7 +102,7 @@
             <div class="flex gap-4 flex-wrap justify-end">
                 {#each cards as card}
                     <Card
-                        image={imageUrl(card)}
+                        image={imageUrl(card['file-name'])}
                         name={card['card-name']}
                         {shadowColor}
                         selected={card === selected}
@@ -144,3 +165,26 @@
         </div>
     </div>
 </div>
+
+<style>
+    .sway {
+        animation: sway 4s ease-in-out infinite alternate;
+        transform-origin: center bottom;
+    }
+
+    @keyframes sway {
+        from {
+            transform: rotate(-10deg);
+        }
+
+        to {
+            transform: rotate(10deg);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .sway {
+            animation: none;
+        }
+    }
+</style>
