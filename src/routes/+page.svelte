@@ -26,6 +26,16 @@
     const imageUrl = (fileName: string) => `/${encodeURIComponent(fileName).replaceAll("'", '%27')}`;
 
     let selected = $state.raw<CardData | undefined>(rarities.flatMap((rarity) => rarity.cards)[0]);
+    let previewEl = $state<HTMLElement>();
+
+    function selectCard(card: CardData) {
+      selected = card;
+      // Below lg the preview stacks above the gallery, so bring it into view
+      if (previewEl && !window.matchMedia('(min-width: 64rem)').matches) {
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        previewEl.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      }
+    }
 
     // Number of characters revealed so far
     let shown = $state(0);
@@ -58,14 +68,14 @@
 
 </script>
 
-<div class="old-font-italic text-5xl mt-20 mb-4 underline w-full text-center">,-*' ^ '~*-.,_,.-*~ Comical Card Collection ~*-.,_,.-*~' ^ '*-,</div>
-<div class="old-font flex flex-wrap justify-center mb-20 gap-4">
+<div class="old-font-italic text-2xl sm:text-4xl lg:text-5xl mt-10 lg:mt-20 mb-4 px-2 underline w-full text-center break-words">,-*' ^ '~*-.,_,.-*~ Comical Card Collection ~*-.,_,.-*~' ^ '*-,</div>
+<div class="old-font flex flex-col items-center lg:flex-row lg:items-start lg:justify-center mb-20 gap-4 px-2">
 
     <!-- Preview -->
-    <div class="sticky mt-5 top-35 self-start" style="width: 40%;">
+    <div bind:this={previewEl} class="mt-5 w-full max-w-md scroll-mt-4 lg:max-w-none lg:w-[40%] lg:sticky lg:top-35 lg:self-start">
         {#if selected}
-            <div class="w-full flex flex-col items-end">
-                <div class="old-font-bold text-3xl text-shadow-md text-shadow-white">{selected['card-name']}</div>
+            <div class="w-full flex flex-col items-center lg:items-end">
+                <div class="old-font-bold text-3xl text-center lg:text-right text-shadow-md text-shadow-white">{selected['card-name']}</div>
                 <div class="w-full flex flex-col-reverse gap-2 lg:flex-row lg:items-end">
                     <div class="min-w-0 lg:flex-1 m-2">
                         <div class="text-black shadow-md shadow-gray-400 bg-gray-400 old-font-bold rounded-xl p-4 text-sm">
@@ -95,18 +105,18 @@
     </div>
 
     <!-- Gallery -->
-    <div class="flex flex-col justify-center" style="width: 50%;">
+    <div class="flex flex-col justify-center w-full lg:w-1/2">
         {#each rarities as { cards, label, headingClass, shadowColor }}
-            <div class="text-shadow-md old-font border-b-2 text-2xl {headingClass}" style="margin: 20px; width: 100%; max-width: 850px;">
+            <div class="text-shadow-md old-font border-b-2 text-2xl my-5 w-full max-w-[850px] {headingClass}">
                 {label}</div>
-            <div class="flex gap-4 flex-wrap justify-end">
+            <div class="flex gap-4 flex-wrap justify-center lg:justify-end">
                 {#each cards as card}
                     <Card
                         image={imageUrl(card['file-name'])}
                         name={card['card-name']}
                         {shadowColor}
                         selected={card === selected}
-                        onclick={() => (selected = card)}
+                        onclick={() => selectCard(card)}
                     ></Card>
                 {/each}
             </div>
